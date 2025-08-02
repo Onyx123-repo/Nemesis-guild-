@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nemesis Guild - Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0b0b0b;
+      color: #fff;
+    }
+    .login-container {
+      max-width: 400px;
+      margin: 100px auto;
+      background: #1c1c1c;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+    }
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #e60000;
+    }
+    .login-container label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .login-container input[type="text"],
+    .login-container input[type="password"] {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      border: none;
+      background: #2a2a2a;
+      color: #fff;
+    }
+    .toggle-password {
+      float: right;
+      margin-top: -35px;
+      margin-right: 10px;
+      cursor: pointer;
+      color: #bbb;
+    }
+    .login-container button {
+      width: 100%;
+      padding: 0.75rem;
+      background: #e60000;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    .message {
+      color: #ccc;
+      margin-top: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Nemesis Guild Login</h2>
+    <form id="loginForm">
+      <label for="whatsapp">WhatsApp Number</label>
+      <input type="text" id="whatsapp" name="whatsapp" required /><label for="password">Password</label>
+  <input type="password" id="password" name="password" required />
+  <span class="toggle-password" onclick="togglePassword()">👁️</span>
+
+  <button type="submit">Login</button>
+</form>
+<p class="message">New to Guild? <a href="signup.html" style="color: #e60000;">Register here</a></p>
+
+  </div>  <script>
+    function togglePassword() {
+      const passInput = document.getElementById("password");
+      passInput.type = passInput.type === "password" ? "text" : "password";
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const whatsapp = document.getElementById("whatsapp").value;
+      const password = document.getElementById("password").value;
+      const isAdmin = whatsapp === "admin_number" && password === "admin_password";
+
+      if (isAdmin) {
+        const code = prompt("Enter Admin Code:");
+        if (code !== "212166") {
+          alert("Incorrect admin code. Please contact an existing admin.");
+          return;
+        }
+        window.location.href = "admin_dashboard.html";
+      } else {
+        // Here you would validate user login from storage (e.g., localStorage or backend)
+        window.location.href = "member_dashboard.html";
+      }
+    });
+  </script></body>
+</html>
